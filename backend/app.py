@@ -76,10 +76,25 @@ def load_model():
     global model
     try:
         logger.info("Loading model...")
-        checkpoint = torch.load(
-            'models/pcb_defect_rcnn_final.pth',
-            map_location=DEVICE
-        )
+        
+        # Try multiple possible model locations
+        model_paths = [
+            'models/final_pcb_model.pth',           # backend/models/
+            '../final_pcb_model.pth',                # project root
+            'final_pcb_model.pth'                    # same directory as app.py
+        ]
+        
+        model_path = None
+        for path in model_paths:
+            if os.path.exists(path):
+                model_path = path
+                logger.info(f"Found model at: {path}")
+                break
+        
+        if model_path is None:
+            raise FileNotFoundError("Model file not found")
+        
+        checkpoint = torch.load(model_path, map_location=DEVICE)
         
         model = get_model(NUM_CLASSES)
         model.load_state_dict(checkpoint['model_state_dict'])
@@ -90,8 +105,10 @@ def load_model():
         logger.info(f"Model trained for {checkpoint.get('epoch', 'unknown')} epochs")
         return True
     except FileNotFoundError:
-        logger.error("Model file not found at models/pcb_defect_rcnn_final.pth")
-        logger.error("Please place your trained model in the backend/models/ directory")
+        logger.error("Model file 'final_pcb_model.pth' not found")
+        logger.error("Please place your trained model in one of these locations:")
+        logger.error("  1. backend/models/final_pcb_model.pth")
+        logger.error("  2. Project root/final_pcb_model.pth")
         return False
     except Exception as e:
         logger.error(f"Error loading model: {str(e)}")

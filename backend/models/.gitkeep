@@ -1,4 +1,9 @@
 # Place your trained model file here
-# Expected filename: pcb_defect_rcnn_final.pth
+# Expected filename: final_pcb_model.pth
 
-Download your trained model from Kaggle and place it in this directory.
+After training your model in the notebook, save it and place it here:
+backend/models/final_pcb_model.pth
+
+Or in the project root directory:
+final_pcb_model.pth
+
