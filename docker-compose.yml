@@ -1,0 +1,32 @@
+# Docker Compose for PCB Defect Detection System
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./backend/models:/app/models
+    environment:
+      - PORT=8000
+    networks:
+      - pcb-network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    networks:
+      - pcb-network
+    restart: unless-stopped
+
+networks:
+  pcb-network:
+    driver: bridge
