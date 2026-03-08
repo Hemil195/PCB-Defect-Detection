@@ -1,0 +1,4 @@
+# Place your trained model file here
+# Expected filename: pcb_defect_rcnn_final.pth
+
+Download your trained model from Kaggle and place it in this directory.
